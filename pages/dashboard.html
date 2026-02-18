@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy-focused edge computing attendance system dashboard">
+    <title>Dashboard - Edge Attendance System</title>
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/navigation.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                🔒 EdgeAttend
+            </div>
+            <div class="sidebar-subtitle">Privacy-First Attendance</div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="/dashboard" class="nav-link active">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/recognition" class="nav-link">
+                    <span class="nav-icon">📹</span>
+                    <span class="nav-text">Live Recognition</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/register" class="nav-link">
+                    <span class="nav-icon">➕</span>
+                    <span class="nav-text">Register User</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/attendance" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Attendance Logs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/analytics" class="nav-link">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Analytics</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/settings" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Mobile Toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-description">Welcome to your privacy-focused edge computing attendance system</p>
+        </div>
+
+        <!-- Privacy Notice -->
+        <div class="privacy-notice">
+            <div class="privacy-icon">🛡️</div>
+            <div class="privacy-content">
+                <h3>Your Privacy is Protected</h3>
+                <ul>
+                    <li>✅ Face recognition runs <strong>locally</strong> on this device</li>
+                    <li>✅ Face encodings stored <strong>locally only</strong> (never sent to cloud)</li>
+                    <li>✅ Only attendance logs (ID + Timestamp) sync to cloud</li>
+                    <li>✅ Raw images <strong>never leave</strong> this device</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-label">Today's Attendance</div>
+                    <div class="stat-value" id="todayCount">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">Registered Users</div>
+                    <div class="stat-value" id="userCount">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-content">
+                    <div class="stat-label">Avg Speedup</div>
+                    <div class="stat-value" id="avgSpeedup">--x</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <h2 style="margin-bottom: var(--spacing-lg); font-size: 1.8rem; font-weight: 700;">Quick Access</h2>
+        <div class="feature-grid">
+            <a href="/recognition" class="feature-card">
+                <span class="feature-icon">📹</span>
+                <h3 class="feature-title">Live Recognition</h3>
+                <p class="feature-description">Real-time face recognition and attendance marking with local processing
+                </p>
+                <span class="feature-link">Start Recognition →</span>
+            </a>
+
+            <a href="/register" class="feature-card">
+                <span class="feature-icon">➕</span>
+                <h3 class="feature-title">Register User</h3>
+                <p class="feature-description">Add new users to the system with secure local face encoding storage</p>
+                <span class="feature-link">Register Now →</span>
+            </a>
+
+            <a href="/attendance" class="feature-card">
+                <span class="feature-icon">📋</span>
+                <h3 class="feature-title">Attendance Logs</h3>
+                <p class="feature-description">View and manage attendance records with advanced filtering options</p>
+                <span class="feature-link">View Logs →</span>
+            </a>
+
+            <a href="/analytics" class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3 class="feature-title">Performance Analytics</h3>
+                <p class="feature-description">Monitor system performance and latency comparison metrics</p>
+                <span class="feature-link">View Analytics →</span>
+            </a>
+
+            <a href="/settings" class="feature-card">
+                <span class="feature-icon">⚙️</span>
+                <h3 class="feature-title">Settings</h3>
+                <p class="feature-description">Configure system settings and manage user database</p>
+                <span class="feature-link">Open Settings →</span>
+            </a>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card" style="margin-top: var(--spacing-xl);">
+            <div class="card-header">
+                <h2>Recent Activity</h2>
+                <button class="btn btn-sm" id="refreshActivity">🔄 Refresh</button>
+            </div>
+            <div class="activity-feed" id="activityFeed">
+                <div class="activity-item">
+                    <div class="activity-icon">ℹ️</div>
+                    <div class="activity-content">
+                        <div class="activity-title">System Started</div>
+                        <div class="activity-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>

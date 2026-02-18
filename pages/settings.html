@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Edge Attendance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/navigation.css">
+</head>
+
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🔒 EdgeAttend</div>
+            <div class="sidebar-subtitle">Privacy-First Attendance</div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="/dashboard" class="nav-link"><span class="nav-icon">🏠</span><span
+                        class="nav-text">Dashboard</span></a></li>
+            <li class="nav-item"><a href="/recognition" class="nav-link"><span class="nav-icon">📹</span><span
+                        class="nav-text">Live Recognition</span></a></li>
+            <li class="nav-item"><a href="/register" class="nav-link"><span class="nav-icon">➕</span><span
+                        class="nav-text">Register User</span></a></li>
+            <li class="nav-item"><a href="/attendance" class="nav-link"><span class="nav-icon">📋</span><span
+                        class="nav-text">Attendance Logs</span></a></li>
+            <li class="nav-item"><a href="/analytics" class="nav-link"><span class="nav-icon">📊</span><span
+                        class="nav-text">Analytics</span></a></li>
+            <li class="nav-item"><a href="/settings" class="nav-link active"><span class="nav-icon">⚙️</span><span
+                        class="nav-text">Settings</span></a></li>
+        </ul>
+    </nav>
+
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Settings</h1>
+            <p class="page-description">Configure system settings and preferences</p>
+        </div>
+
+        <!-- Device Settings -->
+        <div class="settings-section">
+            <h2 class="settings-section-title">🖥️ Device Settings</h2>
+            <div class="card">
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Device ID</h4>
+                            <p>Unique identifier for this edge device</p>
+                        </div>
+                        <input type="text" class="filter-input" id="deviceId" value="edge_device_001"
+                            style="max-width: 200px;">
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Sync Interval</h4>
+                            <p>How often to sync attendance logs (seconds)</p>
+                        </div>
+                        <input type="number" class="filter-input" id="syncInterval" value="300"
+                            style="max-width: 120px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Settings -->
+        <div class="settings-section">
+            <h2 class="settings-section-title">🛡️ Privacy Settings</h2>
+            <div class="card">
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Local Processing Only</h4>
+                            <p>Keep all face recognition on this device</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Cloud Sync</h4>
+                            <p>Sync attendance logs to cloud (IDs only)</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="cloudSync">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Camera Settings -->
+        <div class="settings-section">
+            <h2 class="settings-section-title">📹 Camera Settings</h2>
+            <div class="card">
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Camera Resolution</h4>
+                            <p>Video feed quality</p>
+                        </div>
+                        <select class="filter-select" id="cameraResolution" style="max-width: 200px;">
+                            <option value="640x480">640x480 (VGA)</option>
+                            <option value="1280x720" selected>1280x720 (HD)</option>
+                            <option value="1920x1080">1920x1080 (Full HD)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Recognition Threshold</h4>
+                            <p>Confidence level required for recognition (0-100)</p>
+                        </div>
+                        <input type="range" min="0" max="100" value="60" id="threshold" style="max-width: 200px;">
+                        <span id="thresholdValue">60%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="settings-section">
+            <h2 class="settings-section-title">👥 User Management</h2>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Registered Users</h2>
+                    <button class="btn btn-sm" id="refreshUsers">🔄 Refresh</button>
+                </div>
+                <div class="table-container">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">No users registered</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div style="display: flex; justify-content: flex-end; gap: var(--spacing-sm); margin-top: var(--spacing-xl);">
+            <button class="btn btn-secondary">Reset to Defaults</button>
+            <button class="btn btn-primary" id="saveSettings">💾 Save Settings</button>
+        </div>
+    </main>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+
+</html>

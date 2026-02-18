@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Recognition - Edge Attendance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/navigation.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🔒 EdgeAttend</div>
+            <div class="sidebar-subtitle">Privacy-First Attendance</div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="/dashboard" class="nav-link"><span class="nav-icon">🏠</span><span
+                        class="nav-text">Dashboard</span></a></li>
+            <li class="nav-item"><a href="/recognition" class="nav-link active"><span class="nav-icon">📹</span><span
+                        class="nav-text">Live Recognition</span></a></li>
+            <li class="nav-item"><a href="/register" class="nav-link"><span class="nav-icon">➕</span><span
+                        class="nav-text">Register User</span></a></li>
+            <li class="nav-item"><a href="/attendance" class="nav-link"><span class="nav-icon">📋</span><span
+                        class="nav-text">Attendance Logs</span></a></li>
+            <li class="nav-item"><a href="/analytics" class="nav-link"><span class="nav-icon">📊</span><span
+                        class="nav-text">Analytics</span></a></li>
+            <li class="nav-item"><a href="/settings" class="nav-link"><span class="nav-icon">⚙️</span><span
+                        class="nav-text">Settings</span></a></li>
+        </ul>
+    </nav>
+
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Live Recognition</h1>
+            <p class="page-description">Real-time face recognition with local processing</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-column">
+                <!-- Camera Feed -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📹 Live Camera Feed</h2>
+                        <span class="badge badge-success">Local Processing</span>
+                    </div>
+                    <div class="camera-container">
+                        <img id="videoFeed" src="/api/video_feed" alt="Camera Feed">
+                        <div class="camera-overlay">
+                            <div class="processing-indicator" id="processingIndicator">
+                                <div class="spinner"></div>
+                                <span>Processing locally...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn btn-primary" id="recognizeBtn">
+                            <span>🔍 Recognize Face</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recognition Result -->
+                <div class="card" id="recognitionCard" style="display: none;">
+                    <div class="card-header">
+                        <h2>✅ Recognition Result</h2>
+                    </div>
+                    <div id="recognitionResult"></div>
+                </div>
+
+                <!-- Latency Comparison -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>⚡ Latency Comparison</h2>
+                        <span class="badge badge-info">Real-time Metrics</span>
+                    </div>
+                    <div class="latency-comparison" id="latencyComparison">
+                        <div class="latency-item local">
+                            <div class="latency-label">Local Edge</div>
+                            <div class="latency-value" id="localLatency">--</div>
+                            <div class="latency-bar">
+                                <div class="latency-fill local-fill" id="localBar"></div>
+                            </div>
+                        </div>
+                        <div class="latency-item cloud">
+                            <div class="latency-label">Cloud (Simulated)</div>
+                            <div class="latency-value" id="cloudLatency">--</div>
+                            <div class="latency-bar">
+                                <div class="latency-fill cloud-fill" id="cloudBar"></div>
+                            </div>
+                        </div>
+                        <div class="speedup-badge" id="speedupBadge">
+                            <span id="speedupValue">--</span>x faster
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <!-- Today's Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Today's Attendance</div>
+                            <div class="stat-value" id="todayCount">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Registered Users</div>
+                            <div class="stat-value" id="userCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Recognitions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📋 Recent Recognitions</h2>
+                        <button class="btn btn-sm" id="refreshBtn">🔄 Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Time</th>
+                                    <th>Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <tr>
+                                    <td colspan="3" class="empty-state">No recognitions yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/app.js"></script>
+</body>
+
+</html>

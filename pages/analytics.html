@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analytics - Edge Attendance System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/navigation.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🔒 EdgeAttend</div>
+            <div class="sidebar-subtitle">Privacy-First Attendance</div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="/dashboard" class="nav-link"><span class="nav-icon">🏠</span><span
+                        class="nav-text">Dashboard</span></a></li>
+            <li class="nav-item"><a href="/recognition" class="nav-link"><span class="nav-icon">📹</span><span
+                        class="nav-text">Live Recognition</span></a></li>
+            <li class="nav-item"><a href="/register" class="nav-link"><span class="nav-icon">➕</span><span
+                        class="nav-text">Register User</span></a></li>
+            <li class="nav-item"><a href="/attendance" class="nav-link"><span class="nav-icon">📋</span><span
+                        class="nav-text">Attendance Logs</span></a></li>
+            <li class="nav-item"><a href="/analytics" class="nav-link active"><span class="nav-icon">📊</span><span
+                        class="nav-text">Analytics</span></a></li>
+            <li class="nav-item"><a href="/settings" class="nav-link"><span class="nav-icon">⚙️</span><span
+                        class="nav-text">Settings</span></a></li>
+        </ul>
+    </nav>
+
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Performance Analytics</h1>
+            <p class="page-description">System performance metrics and insights</p>
+        </div>
+
+        <!-- Performance Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <div class="stat-label">Avg Local Latency</div>
+                    <div class="stat-value" id="avgLocal">-- ms</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">☁️</div>
+                <div class="stat-content">
+                    <div class="stat-label">Avg Cloud Latency</div>
+                    <div class="stat-value" id="avgCloud">-- ms</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-content">
+                    <div class="stat-label">Avg Speedup</div>
+                    <div class="stat-value" id="avgSpeedup">--x</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-card" style="grid-column: 1 / -1;">
+                <div class="chart-header">
+                    <h3 class="chart-title">Latency Comparison — Edge vs Cloud</h3>
+                    <span class="badge badge-info">Real-time</span>
+                </div>
+                <div class="chart-container" style="position:relative; height:280px;">
+                    <canvas id="latencyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Statistics -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📊 Detailed Statistics</h2>
+                <button class="btn btn-sm" id="refreshStats">🔄 Refresh</button>
+            </div>
+            <div class="stats-table">
+                <div class="stats-row">
+                    <span class="stats-label">Local Avg:</span>
+                    <span class="stats-value" id="localAvg">-- ms</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Cloud Avg:</span>
+                    <span class="stats-value" id="cloudAvg">-- ms</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Local Min:</span>
+                    <span class="stats-value" id="localMin">-- ms</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Cloud Min:</span>
+                    <span class="stats-value" id="cloudMin">-- ms</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Local Max:</span>
+                    <span class="stats-value" id="localMax">-- ms</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Cloud Max:</span>
+                    <span class="stats-value" id="cloudMax">-- ms</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Health -->
+        <div class="card">
+            <div class="card-header">
+                <h2>💚 System Health</h2>
+            </div>
+            <div class="stats-table">
+                <div class="stats-row">
+                    <span class="stats-label">Camera Status:</span>
+                    <span class="stats-value" id="cameraStatus">Active</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Known Faces:</span>
+                    <span class="stats-value" id="knownFaces">0</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Device ID:</span>
+                    <span class="stats-value" id="deviceId">edge_device_001</span>
+                </div>
+                <div class="stats-row">
+                    <span class="stats-label">Uptime:</span>
+                    <span class="stats-value" id="uptime">--</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/analytics.js"></script>
+</body>
+
+</html>
